@@ -1,8 +1,19 @@
 <launch>
+  <arg name="save_bin" default="true" />
+  <arg name="save_topic" default="rslidar_points" />
+  <arg name="save_dir" default="$(env HOME)/rslidar_bin" />
+  <arg name="save_every_n" default="1" />
+
   <node pkg="rslidar_sdk" name="rslidar_sdk_node" type="rslidar_sdk_node">
     <param name="config_path" value=""/>
   </node>
   <node pkg="my_rslidar" name="filter_node" type="filter_node.py" output="screen" />
+  <node if="$(arg save_bin)" pkg="my_rslidar" name="bin_saver_node"
+        type="bin_saver_node.py" output="screen">
+    <param name="topic" value="$(arg save_topic)" />
+    <param name="output_dir" value="$(arg save_dir)" />
+    <param name="save_every_n" value="$(arg save_every_n)" />
+  </node>
   <!-- rviz -->
   <node pkg="rviz" name="rviz_sdk" type="rviz" args="-d $(find rslidar_sdk)/rviz/rviz.rviz" />
   <node pkg="rviz" name="rviz_dynamic" type="rviz" args="-d $(find my_rslidar)/rviz/rviz.rviz" />
