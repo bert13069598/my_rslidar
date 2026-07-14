@@ -1,0 +1,19 @@
+<launch>
+  <arg name="input_dir" default="/lidar_ws/rslidar_bin" />
+  <arg name="topic" default="filter_points" />
+  <arg name="frame_id" default="rslidar" />
+  <arg name="rate" default="10.0" />
+  <arg name="loop" default="false" />
+
+  <node pkg="my_rslidar" name="bin_loader_node"
+        type="bin_loader_node.py" output="screen">
+    <param name="input_dir" value="$(arg input_dir)" />
+    <param name="topic" value="$(arg topic)" />
+    <param name="frame_id" value="$(arg frame_id)" />
+    <param name="rate" value="$(arg rate)" />
+    <param name="loop" value="$(arg loop)" />
+  </node>
+
+  <node pkg="rviz" name="rviz_bin" type="rviz"
+        args="-d $(find my_rslidar)/rviz/rviz.rviz" />
+</launch>

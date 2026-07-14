@@ -162,6 +162,7 @@ include_directories(
 catkin_install_python(PROGRAMS
   src/filter_node.py
   src/bin_saver_node.py
+  src/bin_loader_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
